@@ -131,3 +131,17 @@ Route::post('/monitoring/verify', [
     'verify'
 ])->middleware('throttle:5,1,monitoring')
   ->name('monitoring.verify');
+
+// ======================================
+// LAPORAN ABSENSI - RAFI NUR PRATAMA
+// ======================================
+
+Route::middleware(['auth', 'role:operator'])
+    ->group(function () {
+
+        Route::get('/operator/laporan', [
+            \App\Http\Controllers\LaporanController::class,
+            'index'
+        ])->name('operator.laporan');
+
+    });
