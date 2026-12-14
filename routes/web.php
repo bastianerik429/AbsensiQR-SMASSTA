@@ -119,3 +119,29 @@ Route::middleware(['auth', 'role:operator'])
           ->name('operator.absensi.store');
 
     });
+// Monitoring kehadiran siswa untuk orang tua
+Route::get('/monitoring', [
+    \App\Http\Controllers\MonitoringController::class,
+    'index'
+])->name('monitoring.index');
+
+// Verifikasi identitas dan PIN keluarga
+Route::post('/monitoring/verify', [
+    \App\Http\Controllers\MonitoringController::class,
+    'verify'
+])->middleware('throttle:5,1,monitoring')
+  ->name('monitoring.verify');
+
+// ======================================
+// LAPORAN ABSENSI - RAFI NUR PRATAMA
+// ======================================
+
+Route::middleware(['auth', 'role:operator'])
+    ->group(function () {
+
+        Route::get('/operator/laporan', [
+            \App\Http\Controllers\LaporanController::class,
+            'index'
+        ])->name('operator.laporan');
+
+    });
