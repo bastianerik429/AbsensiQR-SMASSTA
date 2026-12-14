@@ -119,3 +119,8 @@ Route::middleware(['auth', 'role:operator'])
           ->name('operator.absensi.store');
 
     });
+// Monitoring kehadiran siswa untuk orang tua
+Route::get('/monitoring', [
+    \App\Http\Controllers\MonitoringController::class,
+    'index'
+])->name('monitoring.index');
