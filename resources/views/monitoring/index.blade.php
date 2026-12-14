@@ -2,42 +2,71 @@
 <html lang="id">
 
 <head>
+
     <meta charset="UTF-8">
 
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
     <title>Monitoring Orang Tua - GerbangSiswa</title>
+
+    <link rel="stylesheet"
+          href="{{ asset('css/monitoring.css') }}">
+
 </head>
 
 <body>
 
-    <main>
+<main class="container">
 
-        <h1>GerbangSiswa</h1>
+    <!-- Header -->
 
-        <p>SMA Negeri 1 Sungai Tabuk</p>
+    <header class="header">
 
-        <h2>Monitoring Kehadiran Siswa</h2>
+        <div class="logo">
+            GS
+        </div>
 
-        <p>
+        <div>
+
+            <h1>GerbangSiswa</h1>
+
+            <p>SMA Negeri 1 Sungai Tabuk</p>
+
+        </div>
+
+    </header>
+
+    <!-- Konten utama -->
+
+    <section class="content">
+
+        <p class="label-section">
+            RUANG ORANG TUA
+        </p>
+
+        <h2>Monitoring Kehadiran</h2>
+
+        <p class="description">
             Pantau kehadiran, waktu masuk, waktu pulang
-            dan perizinan anak Anda.
+            dan perizinan anak Anda dengan mudah.
         </p>
 
         <!-- Pesan kesalahan -->
 
         @isset($error)
 
-            <div role="alert" class="alert-error">
+            <div class="alert-error" role="alert">
+
                 {{ $error }}
+
             </div>
 
         @endisset
 
         @if (!isset($siswa))
 
-            <!-- Formulir monitoring -->
+            <!-- Formulir identitas keluarga -->
 
             <form action="{{ route('monitoring.verify') }}"
                   method="POST">
@@ -50,8 +79,6 @@
                         Nama Lengkap Siswa
                     </label>
 
-                    <br>
-
                     <input type="text"
                            id="nama"
                            name="nama"
@@ -61,15 +88,11 @@
 
                 </div>
 
-                <br>
-
                 <div class="form-group">
 
                     <label for="pin">
                         PIN Keluarga
                     </label>
-
-                    <br>
 
                     <input type="password"
                            id="pin"
@@ -84,52 +107,101 @@
 
                 </div>
 
-                <br>
+                <button type="submit"
+                        class="btn-primary">
 
-                <button type="submit">
                     Pantau Kehadiran
+
                 </button>
 
             </form>
 
-            <p>
-                Gunakan PIN keluarga yang diberikan
-                oleh operator sekolah.
-            </p>
+            <!-- Informasi keluarga -->
+
+            <div class="info-box">
+
+                <strong>Informasi PIN Keluarga</strong>
+
+                <p>
+                    Gunakan PIN enam digit yang diberikan
+                    oleh operator sekolah. Jika lupa PIN,
+                    silakan hubungi pihak sekolah.
+                </p>
+
+            </div>
 
         @else
 
-            <!-- Hasil verifikasi -->
+            <!-- Verifikasi berhasil -->
+
+            <div class="alert-success" role="status">
+
+                ✓ Verifikasi Berhasil
+
+            </div>
+
+            <!-- Identitas siswa -->
 
             <section class="student-result">
 
-                <h3>Verifikasi Berhasil</h3>
+                <h3>Identitas Siswa</h3>
 
-                <p>
-                    Nama Siswa:
-                    <strong>{{ $siswa['nama'] }}</strong>
-                </p>
+                <div class="identity">
 
-                <p>
-                    Kelas:
-                    <strong>{{ $siswa['kelas'] }}</strong>
-                </p>
+                    <span>Nama Siswa</span>
 
-                <a href="{{ route('monitoring.index') }}">
-                    Kembali ke Monitoring
-                </a>
+                    <strong>
+                        {{ $siswa['nama'] }}
+                    </strong>
+
+                </div>
+
+                <div class="identity">
+
+                    <span>Kelas</span>
+
+                    <strong>
+                        {{ $siswa['kelas'] }}
+                    </strong>
+
+                </div>
 
             </section>
 
+            <!-- Informasi kehadiran siswa -->
+
+            <a href="{{ route('monitoring.index') }}"
+               class="btn-primary">
+
+                ← Kembali ke Monitoring
+
+            </a>
+
         @endif
 
-        <hr>
+        <!-- Navigasi login -->
 
-        <a href="{{ route('login') }}">
-            Login Operator dan Siswa
-        </a>
+        <div class="login-link">
 
-    </main>
+            <a href="{{ route('login') }}">
+
+                Login Operator dan Siswa →
+
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+
+    <footer class="footer">
+
+        © {{ now()->year }} GerbangSiswa · SMASSTA
+
+    </footer>
+
+</main>
 
 </body>
 </html>
