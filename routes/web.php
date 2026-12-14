@@ -124,3 +124,10 @@ Route::get('/monitoring', [
     \App\Http\Controllers\MonitoringController::class,
     'index'
 ])->name('monitoring.index');
+
+// Verifikasi identitas dan PIN keluarga
+Route::post('/monitoring/verify', [
+    \App\Http\Controllers\MonitoringController::class,
+    'verify'
+])->middleware('throttle:5,1,monitoring')
+  ->name('monitoring.verify');
