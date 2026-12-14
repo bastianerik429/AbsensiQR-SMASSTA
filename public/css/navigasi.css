@@ -1,0 +1,155 @@
+/* ===================================
+   NAVIGASI GERBANGSISWA
+   =================================== */
+
+/* Monitoring orang tua */
+
+.parent-access {
+    margin-top: 24px;
+    text-align: center;
+}
+
+.parent-divider {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.parent-divider::before,
+.parent-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #dce7e0;
+}
+
+.parent-divider span {
+    font-size: 13px;
+    color: #65746d;
+}
+
+.parent-access h3 {
+    color: #166534;
+    font-size: 17px;
+    margin: 0 0 10px;
+}
+
+.parent-access p {
+    color: #586b60;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0 0 18px;
+}
+
+.btn-parent-monitoring {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px 16px;
+    border-radius: 10px;
+    background: #eff8f3;
+    border: 1px solid #a7d9b8;
+    color: #166534;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.btn-parent-monitoring:hover {
+    background: #dcfce7;
+    border-color: #166534;
+    color: #14532d;
+    transform: translateY(-2px);
+}
+
+/* Navigasi laporan operator */
+
+.operator-report-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 24px;
+    background: #ffffff;
+    border: 1px solid #dce9e1;
+    border-radius: 15px;
+    margin: 22px 0;
+}
+
+.operator-report-nav h2 {
+    margin: 0 0 8px;
+    color: #193c2c;
+    font-size: 20px;
+}
+
+.operator-report-nav p {
+    margin: 0;
+    font-size: 14px;
+    color: #586b60;
+    line-height: 1.6;
+}
+
+.btn-open-report {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: #166534;
+    color: #ffffff;
+    padding: 14px 20px;
+    border-radius: 9px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+    white-space: nowrap;
+    transition: 0.2s;
+}
+
+.btn-open-report:hover {
+    background: #104c28;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(22, 101, 52, 0.15);
+}
+
+.btn-open-report svg {
+    flex-shrink: 0;
+}
+
+.btn-parent-monitoring:focus-visible,
+.btn-open-report:focus-visible {
+    outline: 3px solid #86efac;
+    outline-offset: 3px;
+}
+
+/* Tampilan responsif */
+
+@media (max-width: 650px) {
+
+    .operator-report-nav {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 20px;
+    }
+
+    .operator-report-nav h2 {
+        font-size: 18px;
+    }
+
+    .operator-report-nav p {
+        font-size: 13px;
+    }
+
+    .btn-open-report {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .parent-access h3 {
+        font-size: 16px;
+    }
+}

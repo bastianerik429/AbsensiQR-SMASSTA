@@ -82,6 +82,9 @@
             font-size: 14px;
         }
     </style>
+    <link rel="stylesheet"
+          href="{{ asset('css/navigasi.css') }}">
+
 </head>
 
 <body>
@@ -135,6 +138,32 @@
         </button>
 
     </form>
+
+        <!-- akses monitoring orang tua -->
+
+        <div class="parent-access">
+
+            <div class="parent-divider">
+
+                <span>atau</span>
+
+            </div>
+
+            <h3>Orang tua / Wali siswa</h3>
+
+            <p>
+                pantau kehadiran anak menggunakan
+                nama siswa dan pin keluarga.
+            </p>
+
+            <a href="{{ route('monitoring.index') }}"
+               class="btn-parent-monitoring">
+
+                pantau kehadiran anak →
+
+            </a>
+
+        </div>
 
 </div>
 
