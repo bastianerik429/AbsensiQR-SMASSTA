@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use App\Services\MonitoringService;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Hash;
@@ -92,8 +93,14 @@ class MonitoringController extends Controller
             ], 422)->header('Cache-Control', 'no-store');
         }
 
-        // Menampilkan identitas setelah verifikasi berhasil
+        // Mengambil informasi kehadiran setelah PIN valid
+        $monitoring = app(MonitoringService::class)
+            ->today($siswa->id);
+
+        // Menampilkan identitas setelah verifikasi berhasil;
         return response()->view('monitoring.index', [
+            'monitoring' => $monitoring,
+
             'siswa' => [
                 'nama' => $siswa->name,
                 'kelas' => $siswa->class_name,

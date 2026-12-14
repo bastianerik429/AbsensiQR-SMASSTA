@@ -170,6 +170,165 @@
 
             <!-- Informasi kehadiran siswa -->
 
+            @isset($monitoring)
+
+                <section class="attendance-card">
+
+                    <h3>Kehadiran Hari Ini</h3>
+
+                    <p class="attendance-date">
+                        {{ $monitoring['tanggal'] }}
+                    </p>
+
+                    <div class="attendance-status
+                                {{ $monitoring['warna'] }}">
+
+                        {{ $monitoring['status'] }}
+
+                    </div>
+
+                    <div class="time-grid">
+
+                        <div class="time-card">
+
+                            <span>Jam Masuk</span>
+
+                            <strong>
+                                {{ $monitoring['masuk'] }}
+                            </strong>
+
+                        </div>
+
+                        <div class="time-card">
+
+                            <span>Jam Pulang</span>
+
+                            <strong>
+                                {{ $monitoring['pulang'] }}
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                    <div class="identity">
+
+                        <span>Kedisiplinan</span>
+
+                        <strong>
+                            {{ $monitoring['kedisiplinan'] }}
+                        </strong>
+
+                    </div>
+
+                    <div class="identity">
+
+                        <span>Keterlambatan</span>
+
+                        <strong>
+
+                            @if ($monitoring['terlambat'] !== null)
+
+                                {{ $monitoring['terlambat'] }} menit
+
+                            @else
+
+                                —
+
+                            @endif
+
+                        </strong>
+
+                    </div>
+
+                </section>
+
+                <!-- Informasi perizinan siswa -->
+
+                <section class="permit-card">
+
+                    <h3>Informasi Perizinan</h3>
+
+                    <div class="identity">
+
+                        <span>Status Izin</span>
+
+                        <strong>
+                            {{ $monitoring['status_izin'] }}
+                        </strong>
+
+                    </div>
+
+                    @if ($monitoring['jam_izin'])
+
+                        <div class="identity">
+
+                            <span>Waktu Keluar</span>
+
+                            <strong>
+                                {{ $monitoring['jam_izin'] }}
+                            </strong>
+
+                        </div>
+
+                    @endif
+
+                    @if ($monitoring['alasan_izin'])
+
+                        <div class="permit-reason">
+
+                            <strong>Alasan Izin</strong>
+
+                            <p>
+                                {{ $monitoring['alasan_izin'] }}
+                            </p>
+
+                        </div>
+
+                    @endif
+
+                    @if ($monitoring['batas_kembali'])
+
+                        <div class="identity">
+
+                            <span>Batas Kembali</span>
+
+                            <strong>
+                                {{ $monitoring['batas_kembali'] }}
+                            </strong>
+
+                        </div>
+
+                    @endif
+
+                    @if ($monitoring['jam_kembali'])
+
+                        <div class="identity">
+
+                            <span>Terakhir Kembali</span>
+
+                            <strong>
+                                {{ $monitoring['jam_kembali'] }}
+                            </strong>
+
+                        </div>
+
+                        <div class="identity">
+
+                            <span>Status Kembali</span>
+
+                            <strong>
+                                {{ $monitoring['status_kembali'] }}
+                            </strong>
+
+                        </div>
+
+                    @endif
+
+                </section>
+
+            @endisset
+
             <a href="{{ route('monitoring.index') }}"
                class="btn-primary">
 
