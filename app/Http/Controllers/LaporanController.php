@@ -3,15 +3,65 @@
 namespace App\Http\Controllers;
 
 use App\Discipline;
+use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 class LaporanController extends Controller
 {
     // Menampilkan laporan kehadiran siswa
-    public function index(): View
+    public function index(Request $request): View
     {
-        $tanggal = now('Asia/Makassar')->toDateString();
+        // Mengambil daftar kelas yang tersedia
+        $daftarKelas = DB::table('users')
+            ->where('role', 'siswa')
+            ->whereNotNull('class_name')
+            ->where('class_name', '!=', '')
+            ->distinct()
+            ->orderBy('class_name')
+            ->pluck('class_name');
+
+        // Validasi filter laporan
+        $filter = $request->validate([
+
+            'tanggal' => [
+                'nullable',
+                'date_format:Y-m-d',
+                'before_or_equal:today',
+            ],
+
+            'kelas' => [
+                'nullable',
+                'string',
+                'max:30',
+                Rule::in($daftarKelas->all()),
+            ],
+
+        ], [
+
+            'tanggal.date_format' =>
+                'Format tanggal tidak valid.',
+
+            'tanggal.before_or_equal' =>
+                'Tanggal laporan tidak boleh melebihi hari ini.',
+
+            'kelas.in' =>
+                'Kelas yang dipilih tidak tersedia.',
+
+            'kelas.string' =>
+                'Format kelas tidak valid.',
+
+            'kelas.max' =>
+                'Nama kelas maksimal 30 karakter.',
+
+        ]);
+
+        // Menentukan tanggal dan kelas laporan
+        $tanggal = $filter['tanggal']
+            ?? now('Asia/Makassar')->toDateString();
+
+        $kelas = $filter['kelas'] ?? null;
 
         // Mengambil jam masuk pertama dan pulang terakhir
         $absensi = DB::table('events')
@@ -96,6 +146,19 @@ class LaporanController extends Controller
 
             ->where('u.role', 'siswa')
 
+            // filter berdasarkan kelas siswa
+            ->when(
+                $kelas !== null,
+                function ($query) use ($kelas) {
+
+                    $query->where(
+                        'u.class_name',
+                        $kelas
+                    );
+
+                }
+            )
+
             ->select(
                 'u.id',
                 'u.username',
@@ -174,7 +237,9 @@ class LaporanController extends Controller
             'totalHadir',
             'totalTerlambat',
             'belumMasuk',
-            'totalIzin'
+            'totalIzin',
+            'daftarKelas',
+            'kelas'
         ));
     }
 }

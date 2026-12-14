@@ -138,6 +138,128 @@
 
     <!-- Filter laporan -->
 
+    <section class="content report-filter-section">
+
+        <h2>Filter Laporan</h2>
+
+        <p class="description">
+            Pilih tanggal dan kelas untuk melihat
+            rekap kehadiran siswa.
+        </p>
+
+        @if ($errors->any())
+
+            <div class="report-alert" role="alert">
+
+                {{ $errors->first() }}
+
+            </div>
+
+        @endif
+
+        <form action="{{ route('operator.laporan') }}"
+              method="GET"
+              class="report-filter">
+
+            <!-- Filter tanggal -->
+
+            <div class="report-field">
+
+                <label for="tanggal">
+                    Tanggal Absensi
+                </label>
+
+                <input type="date"
+                       id="tanggal"
+                       name="tanggal"
+                       value="{{ $tanggal }}"
+                       max="{{ now('Asia/Makassar')->toDateString() }}"
+                       required>
+
+            </div>
+
+            <!-- Filter kelas -->
+
+            <div class="report-field">
+
+                <label for="kelas">
+                    Kelas
+                </label>
+
+                <select id="kelas" name="kelas">
+
+                    <option value="">
+                        Semua Kelas
+                    </option>
+
+                    @foreach ($daftarKelas as $itemKelas)
+
+                        <option
+                            value="{{ $itemKelas }}"
+                            @selected($kelas === $itemKelas)>
+
+                            {{ $itemKelas }}
+
+                        </option>
+
+                    @endforeach
+
+                </select>
+
+            </div>
+
+            <!-- Tombol filter -->
+
+            <div class="report-actions">
+
+                <button type="submit"
+                        class="btn-filter-report">
+
+                    Terapkan Filter
+
+                </button>
+
+                <a href="{{ route('operator.laporan') }}"
+                   class="btn-reset-report">
+
+                    Reset
+
+                </a>
+
+            </div>
+
+        </form>
+
+        <!-- Informasi filter aktif -->
+
+        <div class="active-filter">
+
+            <span>
+
+                Tanggal:
+
+                <strong>
+                    {{ \Carbon\Carbon::parse($tanggal)
+                        ->locale('id')
+                        ->translatedFormat('d F Y') }}
+                </strong>
+
+            </span>
+
+            <span>
+
+                Kelas:
+
+                <strong>
+                    {{ $kelas ?? 'Semua Kelas' }}
+                </strong>
+
+            </span>
+
+        </div>
+
+    </section>
+
     <!-- Tabel laporan -->
 
     <section class="content">
@@ -145,7 +267,7 @@
         <h2>Rekap Kehadiran Siswa</h2>
 
         <p class="description">
-            Informasi kehadiran seluruh siswa.
+            Informasi kehadiran siswa sesuai tanggal dan kelas yang dipilih.
             Waktu ditampilkan dalam WITA.
         </p>
 

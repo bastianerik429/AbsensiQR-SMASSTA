@@ -188,3 +188,179 @@
         font-size: 13px;
     }
 }
+
+/* ===================================
+   FILTER LAPORAN ABSENSI
+   =================================== */
+
+.report-filter-section {
+    margin-bottom: 22px;
+}
+
+.report-filter {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    align-items: end;
+    gap: 18px;
+    margin-top: 22px;
+}
+
+/* Input filter */
+
+.report-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+}
+
+.report-field label {
+    font-size: 14px;
+    font-weight: bold;
+    color: #244536;
+}
+
+.report-field input,
+.report-field select {
+    width: 100%;
+    min-width: 0;
+    height: 45px;
+    padding: 0 14px;
+    background: #ffffff;
+    color: #263d32;
+    border: 1px solid #cfdad4;
+    border-radius: 9px;
+    font-size: 14px;
+    font-family: inherit;
+    transition: 0.2s;
+}
+
+.report-field input:focus,
+.report-field select:focus {
+    outline: none;
+    border-color: #198754;
+    box-shadow: 0 0 0 3px rgba(25, 135, 84, 0.13);
+}
+
+/* Tombol filter */
+
+.report-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-filter-report,
+.btn-reset-report {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 45px;
+    padding: 0 20px;
+    border: none;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-filter-report {
+    background: #166534;
+    color: white;
+}
+
+.btn-filter-report:hover {
+    background: #104c28;
+    transform: translateY(-2px);
+}
+
+.btn-reset-report {
+    background: #edf2ef;
+    color: #42564b;
+}
+
+.btn-reset-report:hover {
+    background: #dce8e0;
+}
+
+/* Informasi filter aktif */
+
+.active-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 22px;
+    padding: 16px;
+    background: #f0f8f3;
+    border: 1px solid #dcece2;
+    border-radius: 10px;
+}
+
+.active-filter span {
+    font-size: 13px;
+    color: #52665a;
+}
+
+.active-filter strong {
+    color: #166534;
+    margin-left: 4px;
+}
+
+/* Pesan validasi */
+
+.report-alert {
+    margin-top: 18px;
+    padding: 15px;
+    border-radius: 9px;
+    background: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Tampilan tablet */
+
+@media (max-width: 850px) {
+
+    .report-filter {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .report-actions {
+        grid-column: 1 / -1;
+    }
+}
+
+/* Tampilan HP */
+
+@media (max-width: 550px) {
+
+    .report-filter {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .report-field input,
+    .report-field select {
+        font-size: 16px;
+    }
+
+    .report-actions {
+        width: 100%;
+    }
+
+    .btn-filter-report,
+    .btn-reset-report {
+        flex: 1;
+        padding: 0 12px;
+    }
+
+    .active-filter {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
