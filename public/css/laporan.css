@@ -364,3 +364,70 @@
         gap: 10px;
     }
 }
+
+/* ===================================
+   EKSPOR LAPORAN EXCEL
+   =================================== */
+
+.report-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 10px;
+}
+
+.report-heading h2 {
+    margin: 0;
+}
+
+.btn-export-excel {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    padding: 13px 20px;
+    background: #166534;
+    color: #ffffff;
+    border: none;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-export-excel:hover {
+    background: #104c28;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(22, 101, 52, 0.18);
+}
+
+.btn-export-excel:active {
+    transform: translateY(0);
+}
+
+.btn-export-excel:focus-visible {
+    outline: 3px solid #86efac;
+    outline-offset: 3px;
+}
+
+.btn-export-excel svg {
+    flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+
+    .report-heading {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .btn-export-excel {
+        width: 100%;
+        padding: 14px;
+    }
+}

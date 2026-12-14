@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Discipline;
+use App\Services\LaporanExcelService;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Illuminate\Support\Facades\DB;
@@ -11,7 +13,7 @@ use Illuminate\View\View;
 class LaporanController extends Controller
 {
     // Menampilkan laporan kehadiran siswa
-    public function index(Request $request): View
+    public function index(Request $request): View|BinaryFileResponse
     {
         // Mengambil daftar kelas yang tersedia
         $daftarKelas = DB::table('users')
@@ -229,6 +231,18 @@ class LaporanController extends Controller
         $belumMasuk = $totalSiswa - $totalHadir;
 
         $totalIzin = $laporan->sum('jumlah_izin');
+
+        // ekspor excel berdasarkan filter laporan
+        if ($request->query('export') === 'excel') {
+
+            return app(laporanexcelservice::class)
+                ->download(
+                    $laporan,
+                    $tanggal,
+                    $kelas
+                );
+
+        }
 
         return view('operator.laporan', compact(
             'laporan',

@@ -264,7 +264,39 @@
 
     <section class="content">
 
-        <h2>Rekap Kehadiran Siswa</h2>
+        <div class="report-heading">
+
+            <h2>Rekap Kehadiran Siswa</h2>
+
+            <a href="{{ route('operator.laporan', [
+                    'tanggal' => $tanggal,
+                    'kelas' => $kelas,
+                    'export' => 'excel'
+                ]) }}"
+               class="btn-export-excel">
+
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     width="18"
+                     height="18"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <path d="M12 3v12"></path>
+                    <path d="M7 10l5 5 5-5"></path>
+                    <path d="M5 17v3h14v-3"></path>
+
+                </svg>
+
+                Download Excel
+
+            </a>
+
+        </div>
 
         <p class="description">
             Informasi kehadiran siswa sesuai tanggal dan kelas yang dipilih.
