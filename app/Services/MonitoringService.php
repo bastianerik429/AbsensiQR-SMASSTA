@@ -8,6 +8,97 @@ use Illuminate\Support\Facades\DB;
 
 class MonitoringService
 {
+    // Mengambil riwayat aktivitas tujuh hari terakhir
+    public function history(int $userId)
+    {
+        $sekarang = now('Asia/Makassar');
+
+        $awal = $sekarang->copy()
+            ->subDays(6)
+            ->startOfDay();
+
+        $akhir = $sekarang;
+
+        return DB::table('events as e')
+
+            ->leftJoin('exit_permits as p', function ($join) {
+                $join->on('p.departure_id', '=', 'e.id')
+                     ->on('p.user_id', '=', 'e.user_id');
+            })
+
+            ->leftJoin('exit_permits as r', function ($join) {
+                $join->on('r.return_id', '=', 'e.id')
+                     ->on('r.user_id', '=', 'e.user_id');
+            })
+
+            ->where('e.user_id', $userId)
+
+            ->whereBetween('e.recorded_at', [
+                $awal->toDateTimeString(),
+                $akhir->toDateTimeString()
+            ])
+
+            ->select(
+                'e.id',
+                'e.recorded_at',
+                'e.direction',
+                'p.reason'
+            )
+
+            ->selectRaw("
+                CASE
+                    WHEN p.id IS NOT NULL
+                        THEN 'Izin keluar'
+
+                    WHEN r.id IS NOT NULL
+                        THEN 'Kembali ke sekolah'
+
+                    WHEN e.direction = 'Keluar'
+                        THEN 'Pulang'
+
+                    ELSE 'Masuk'
+                END AS activity
+            ")
+
+            ->orderByDesc('e.recorded_at')
+            ->orderByDesc('e.id')
+
+            ->get()
+
+            ->map(function ($item) {
+
+                $waktu = Carbon::parse($item->recorded_at);
+
+                return [
+
+                    'tanggal' => $waktu
+                        ->locale('id')
+                        ->translatedFormat('d M Y'),
+
+                    'jam' => $waktu->format('H:i:s'),
+
+                    'aktivitas' => $item->activity,
+
+                    'alasan' => $item->reason,
+
+                    'warna' => match ($item->activity) {
+
+                        'Masuk' => 'green',
+
+                        'Pulang' => 'blue',
+
+                        'Izin keluar' => 'orange',
+
+                        'Kembali ke sekolah' => 'purple',
+
+                        default => 'gray',
+
+                    },
+
+                ];
+            });
+    }
+
     // Mengambil informasi kehadiran siswa hari ini
     public function today(int $userId): array
     {

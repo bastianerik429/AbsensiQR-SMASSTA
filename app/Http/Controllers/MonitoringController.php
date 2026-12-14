@@ -101,6 +101,9 @@ class MonitoringController extends Controller
         return response()->view('monitoring.index', [
             'monitoring' => $monitoring,
 
+            'riwayat' => app(monitoringservice::class)
+                ->history($siswa->id),
+
             'siswa' => [
                 'nama' => $siswa->name,
                 'kelas' => $siswa->class_name,

@@ -329,6 +329,89 @@
 
             @endisset
 
+            <!-- riwayat aktivitas siswa -->
+
+            @isset($riwayat)
+
+                <section class="history-card">
+
+                    <h3>riwayat aktivitas</h3>
+
+                    <p class="history-description">
+                        aktivitas siswa selama 7 hari terakhir.
+                    </p>
+
+                    <div class="history-list">
+
+                        @forelse ($riwayat as $item)
+
+                            <article class="history-item">
+
+                                <div class="history-info">
+
+                                    <span class="history-badge
+                                        {{ $item['warna'] }}">
+
+                                        {{ $item['aktivitas'] }}
+
+                                    </span>
+
+                                    <p class="history-date">
+
+                                        {{ $item['tanggal'] }}
+
+                                    </p>
+
+                                    @if ($item['alasan'])
+
+                                        <p class="history-reason">
+
+                                            alasan:
+                                            {{ $item['alasan'] }}
+
+                                        </p>
+
+                                    @endif
+
+                                </div>
+
+                                <div class="history-time">
+
+                                    <strong>
+
+                                        {{ $item['jam'] }}
+
+                                    </strong>
+
+                                    <small>wita</small>
+
+                                </div>
+
+                            </article>
+
+                        @empty
+
+                            <div class="history-empty">
+
+                                belum ada riwayat aktivitas
+                                dalam 7 hari terakhir.
+
+                            </div>
+
+                        @endforelse
+
+                    </div>
+
+                    <div class="history-total">
+
+                        {{ $riwayat->count() }} aktivitas tercatat
+
+                    </div>
+
+                </section>
+
+            @endisset
+
             <a href="{{ route('monitoring.index') }}"
                class="btn-primary">
 
