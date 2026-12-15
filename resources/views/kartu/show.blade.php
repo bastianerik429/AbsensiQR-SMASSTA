@@ -1,139 +1,84 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+@extends('layout')
 
-    <title>Kartu Siswa - GerbangSiswa</title>
+@section('title', 'Kartu siswa')
 
-    <link rel="stylesheet" href="{{ asset('css/kartu.css') }}">
-</head>
+@push('styles')
+<style>
+    .slim.card #qrcode {
+        display: block;
+        max-width: 100%;
+        height: auto;
+        margin: 16px auto;
+        background: white;
+        image-rendering: pixelated;
+    }
 
-<body>
+    .slim.card [hidden] {
+        display: none !important;
+    }
 
-    <main class="container">
+    .slim.card .family-code summary {
+        cursor: pointer;
+    }
 
-        <!-- Navigasi -->
-        <div class="navigation">
-            <a href="{{ route('dashboard') }}" class="back">
-                ← Kembali ke Dashboard
-            </a>
+    .slim.card .family-code strong {
+        display: block;
+        margin-top: 8px;
+        letter-spacing: 0.18em;
+    }
+
+    .slim.card .card-return {
+        display: inline-block;
+        margin-top: 18px;
+    }
+</style>
+@endpush
+
+@section('body')
+<section class="slim card" id="studentCard">
+    <div class="over">KARTU SISWA</div>
+
+    <h1>{{ $siswa->name }}</h1>
+    <p>NIS {{ $siswa->username }} · Kelas {{ $siswa->class_name }}</p>
+
+    <canvas id="qrcode"
+            role="img"
+            aria-label="Kode QR absensi {{ $siswa->name }}"
+            hidden></canvas>
+
+    <p id="qrMessage" role="status">Membuat QR Code...</p>
+
+    @if ($isOperator)
+        <div class="family-code">
+            <details>
+                <summary>Lihat PIN Keluarga</summary>
+                <strong>{{ $familyPin ?? 'Belum tersedia' }}</strong>
+            </details>
         </div>
+    @endif
 
-        <!-- Kartu identitas siswa -->
-        <section class="student-card" id="studentCard">
+    <p>Tunjukkan QR ini saat masuk dan keluar sekolah.</p>
 
-            <header class="card-header">
-
-                <div class="school-icon">GS</div>
-
-                <div>
-                    <h1>GerbangSiswa</h1>
-                    <p>SMA Negeri 1 Sungai Tabuk</p>
-                </div>
-
-            </header>
-
-            <div class="card-body">
-
-                <span class="card-label">
-                    KARTU ABSENSI SISWA
-                </span>
-
-                <h2>{{ $siswa->name }}</h2>
-
-                <div class="identity">
-
-                    <div>
-                        <span>NIS</span>
-                        <strong>{{ $siswa->username }}</strong>
-                    </div>
-
-                    <div>
-                        <span>Kelas</span>
-                        <strong>{{ $siswa->class_name }}</strong>
-                    </div>
-
-                </div>
-
-                <!-- Tempat QR Code -->
-                <div class="qr-wrapper">
-
-                    <canvas id="qrcode"
-                            role="img"
-                            aria-label="QR Code absensi siswa"
-                            hidden>
-                    </canvas>
-
-                    <p id="qrMessage">
-                        Membuat QR Code...
-                    </p>
-
-                </div>
-
-                <p class="instruction">
-                    Tunjukkan QR Code kepada petugas
-                    saat masuk dan keluar sekolah.
-                </p>
-
-            </div>
-
-            <footer class="card-footer">
-                Sistem Absensi Digital SMASSTA
-            </footer>
-
-        </section>
-
-        <!-- Tombol download QR Code -->
-
-<div class="download-section">
-
-    <button type="button"
-            id="downloadQR"
-            class="btn-download"
-            disabled>
-
-        ↓ Download QR Code
-
+    <button type="button" id="downloadQR" class="btn" disabled>
+        Unduh QR (PNG)
     </button>
 
-</div>
-
-<!-- Informasi khusus operator -->
+    <p>
         @if ($isOperator)
-
-            <section class="pin-box">
-
-                <h3>PIN Keluarga</h3>
-
-                <p>
-                    PIN digunakan orang tua untuk
-                    memantau kehadiran siswa.
-                </p>
-
-                <details>
-                    <summary>Lihat PIN Keluarga</summary>
-
-                    <div class="pin-number">
-                        {{ $familyPin ?? 'Belum tersedia' }}
-                    </div>
-
-                </details>
-
-                <small>
-                    Berikan PIN hanya kepada orang tua
-                    atau wali siswa.
-                </small>
-
-            </section>
-
+            <a class="card-return" href="{{ route('operator.dashboard') }}">
+                ← Kembali ke dashboard operator
+            </a>
+        @else
+            <a class="card-return" href="{{ route('dashboard') }}">
+                ← Kembali ke dashboard siswa
+            </a>
         @endif
+    </p>
+</section>
+@endsection
 
-    </main>
-
-    <!-- Library QR Code -->
-    <script src="{{ asset('assets/qrcode.js') }}"></script>
+@push('scripts')
+<script src="{{ asset('assets/qrcode.js') }}"></script>
 
     <!-- Generator QR Code -->
 
@@ -211,5 +156,30 @@
         console.error(error);
     }
 </script>
-</body>
-</html>
+@endpush
+
+
+@push('styles')
+<style>
+    /* Kontras PIN pada kartu siswa */
+    main details > summary,
+    main details > summary * {
+        color: #14532d !important;
+    }
+</style>
+@endpush
+
+
+@push('styles')
+<style>
+    /* Tombol kembali pada kartu siswa */
+    main a:is([href$="/operator"], [href$="/dashboard"], [href$="/siswa"]) {
+        display: inline-block;
+        padding: 8px 14px;
+        border-radius: 8px;
+        background: #14532d;
+        color: #fff !important;
+        text-decoration: none;
+    }
+</style>
+@endpush

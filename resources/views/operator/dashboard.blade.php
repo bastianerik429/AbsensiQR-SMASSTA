@@ -1,51 +1,23 @@
-<!DOCTYPE html>
-<html lang="id">
+@extends('layout')
 
-<head>
-    <meta charset="UTF-8">
+@section('title', 'Ruang operator')
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+@push('styles')
+<style>
+    @import url("{{ asset('css/operator.css') }}") layer(operator);
+    @import url("{{ asset('css/navigasi.css') }}") layer(operator);
 
-    <title>Dashboard Operator - GerbangSiswa</title>
+    .page > main {
+        box-sizing: border-box;
+        width: 100%;
+        max-width: none;
+        min-width: 0;
+    }
+</style>
+@endpush
 
-    <link rel="stylesheet"
-          href="{{ asset('css/operator.css') }}">
-    <link rel="stylesheet"
-          href="{{ asset('css/navigasi.css') }}">
-
-</head>
-
-<body>
-
-<header>
-
-    <div class="brand">
-        <h2>GerbangSiswa</h2>
-        <small>SMA Negeri 1 Sungai Tabuk</small>
-    </div>
-
-    <div class="profile">
-
-        <span>{{ auth()->user()->name }}</span>
-
-        <form action="{{ route('logout') }}" method="POST">
-
-            @csrf
-
-            <button class="logout" type="submit">
-                Keluar
-            </button>
-
-        </form>
-
-    </div>
-
-</header>
-
-<main>
-
-    <section class="banner">
+@section('body')
+<section class="hero">
 
         <small>RUANG OPERATOR</small>
 
@@ -622,8 +594,4 @@
         <p>Pilih kelas atau cari nama/NIS untuk melihat siswa.</p>
     @endif
 </section>
-
-</main>
-
-</body>
-</html>
+@endsection
