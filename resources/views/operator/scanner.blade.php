@@ -10,10 +10,48 @@
     <meta name="csrf-token"
           content="{{ csrf_token() }}">
 
-    <title>Scanner QR - GerbangSiswa</title>
+    <title>Scanner gerbang · Gerbang Siswa SMAN 1 Sungai Tabuk</title>
 
     <link rel="stylesheet"
           href="{{ asset('css/scanner.css') }}">
+    <style>
+        @media (min-width: 900px) {
+            main {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 20px;
+                align-items: start;
+            }
+
+            main > .banner,
+            main > .stats {
+                grid-column: 1 / -1;
+                margin: 0;
+            }
+
+            .scanner-grid {
+                display: contents;
+            }
+
+            .mode-panel,
+            .permit-panel,
+            .scanner-grid > .panel:first-child {
+                grid-column: 1;
+                margin: 0;
+            }
+
+            .mode-options {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .scanner-grid > .panel:last-child {
+                grid-column: 2;
+                grid-row: 3 / span 2;
+                margin: 0;
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -40,11 +78,10 @@
 
         <small>GERBANG SEKOLAH</small>
 
-        <h1>Scanner Kehadiran Siswa</h1>
+        <h1>Scanner kehadiran</h1>
 
         <p>
-            Pindai QR Code siswa menggunakan kamera
-            atau unggah gambar QR Code.
+            Batas masuk {{ $settings->arrival }} WITA · Durasi izin {{ $settings->minutes }} menit.
         </p>
 
     </section>
@@ -77,11 +114,11 @@
 
     </div>
 
-    <!-- Pilihan mode absensi -->
+    <!-- Pilihan Mode gerbang -->
 
 <section class="panel mode-panel">
 
-    <h2>Mode Absensi</h2>
+    <h2>Mode gerbang</h2>
 
     <p>
         Pilih jenis absensi sebelum melakukan pemindaian.
@@ -96,7 +133,7 @@
                    value="Masuk"
                    checked>
 
-            Absensi Masuk
+            ↳ Masuk
 
         </label>
 
@@ -106,7 +143,7 @@
                    name="direction"
                    value="Keluar">
 
-            Absensi Pulang
+            Pulang (Keluar)
 
         </label>
 
@@ -192,7 +229,7 @@
 
                 <button id="startCamera"
                         class="btn-green">
-                    Aktifkan Kamera
+                    Aktifkan webcam
                 </button>
 
                 <button id="stopCamera"
@@ -205,15 +242,14 @@
 
         </section>
 
-        <!-- Upload QR Code -->
+        <!-- Scan dari gambar -->
 
         <section class="panel">
 
-            <h2>Upload QR Code</h2>
+            <h2>Scan dari gambar</h2>
 
             <p>
-                Pilih gambar QR Code yang sudah
-                diunduh dari kartu siswa.
+                Pilih PNG kartu siswa untuk mencatat pemindaian tanpa kamera.
             </p>
 
             <div class="upload-box">
