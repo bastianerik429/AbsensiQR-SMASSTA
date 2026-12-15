@@ -595,3 +595,18 @@
     @endif
 </section>
 @endsection
+
+
+@push('styles')
+<style>
+    /* Kontras dashboard operator */
+    main a:is([href$="/scanner"], [href$="/laporan"]),
+    main a:is([href$="/scanner"], [href$="/laporan"]) * {
+        color: #fff !important;
+    }
+
+    main .banner small {
+        color: #ffe59a !important;
+    }
+</style>
+@endpush
