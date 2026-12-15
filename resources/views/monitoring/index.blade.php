@@ -17,15 +17,17 @@
 
 <body>
 
-<main class="container">
+<main class="container" style="width: 100%; max-width: 1100px; margin: 24px auto;">
 
     <!-- Header -->
 
     <header class="header">
 
-        <div class="logo">
-            GS
-        </div>
+        <img class="logo"
+     src="{{ asset('assets/logo.webp') }}"
+     alt="Logo SMAN 1 Sungai Tabuk"
+     width="58" height="58"
+     style="object-fit: contain; border-radius: 50%;">
 
         <div>
 
@@ -37,7 +39,28 @@
 
     </header>
 
-    <!-- Konten utama -->
+    <section aria-labelledby="judul-pantauan"
+         style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; padding: clamp(20px, 4vw, 34px); margin-bottom: 24px; border-radius: 16px; background: linear-gradient(105deg, #103b29, #256e42); color: white;">
+
+    <div style="flex: 1 1 260px;">
+        <span style="color: #ead58f;">PORTAL KELUARGA</span>
+        <h2 id="judul-pantauan" style="margin: 12px 0; color: white; line-height: 1.1;">
+            Pantau kehadiran<br>anak di sekolah.
+        </h2>
+        <p style="margin: 0; color: #f1f6f0;">
+            Lihat kapan anak masuk dan keluar melalui catatan pemindaian di gerbang sekolah.
+        </p>
+    </div>
+
+    <figure style="flex: 1 1 240px; min-width: 0; margin: 0;">
+        <img src="{{ asset('assets/sekolah.webp') }}"
+             alt="Papan nama dan taman SMAN 1 Sungai Tabuk"
+             style="display: block; width: 100%; aspect-ratio: 1.76; object-fit: cover; border-radius: 14px;">
+        <figcaption style="margin-top: 6px; color: white;">
+            SMAN 1 Sungai Tabuk • Kalimantan Selatan
+        </figcaption>
+    </figure>
+</section>
 
     <section class="content">
 
@@ -45,7 +68,7 @@
             RUANG ORANG TUA
         </p>
 
-        <h2>Monitoring Kehadiran</h2>
+        <h2>Cek kehadiran anak</h2>
 
         <p class="description">
             Pantau kehadiran, waktu masuk, waktu pulang
