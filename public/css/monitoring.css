@@ -224,7 +224,7 @@ body {
     margin-bottom: 18px;
 }
 
-.identity {
+.identity:where(main *) {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -233,16 +233,16 @@ body {
     border-bottom: 1px solid #dce9e1;
 }
 
-.identity:last-child {
+.identity:where(main *):last-child {
     border-bottom: none;
 }
 
-.identity span {
+.identity:where(main *) span {
     font-size: 14px;
     color: #53645d;
 }
 
-.identity strong {
+.identity:where(main *) strong {
     font-size: 15px;
     color: #173e2d;
     text-align: right;
@@ -322,7 +322,7 @@ body {
         font-size: 13px;
     }
 
-    .identity {
+    .identity:where(main *) {
         flex-wrap: wrap;
     }
 }
@@ -456,7 +456,7 @@ body {
         grid-template-columns: 1fr;
     }
 
-    .identity strong {
+    .identity:where(main *) strong {
         font-size: 14px;
     }
 }
