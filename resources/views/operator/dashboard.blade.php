@@ -49,7 +49,7 @@
 
         <small>RUANG OPERATOR</small>
 
-        <h1>Dashboard Absensi</h1>
+        <h1>Aktivitas gerbang</h1>
 
         <p>
             Selamat datang, {{ auth()->user()->name }}.
@@ -122,7 +122,7 @@
         <a href="{{ route('operator.scanner') }}"
            class="btn-scanner">
 
-            Buka Scanner QR
+            Buka scanner gerbang ↗
 
         </a>
 
@@ -308,7 +308,7 @@
 
             </svg>
 
-            Buka Laporan
+            Laporan disiplin &amp; ekspor Excel →
 
         </a>
 
@@ -481,7 +481,17 @@
 
         </form>
 
-        <!-- Tabel siswa -->
+        <div id="pilih-kelas" style="display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0;">
+    @foreach ($kelas as $namaKelas)
+        <a href="{{ request()->fullUrlWithQuery(['kelas' => $namaKelas, 'page' => 1]) }}#pilih-kelas"
+           class="{{ request('kelas') == $namaKelas ? 'btn' : 'reset' }}">
+            {{ $namaKelas }}
+        </a>
+    @endforeach
+</div>
+
+@if (request()->filled('kelas') || request()->filled('search'))
+    <!-- Tabel siswa -->
 
         <div class="table-container">
 
@@ -500,7 +510,20 @@
 
                 <tbody>
 
-                    @forelse ($siswa as $item)
+                    @php
+    $siswaHalaman = $siswa->getCollection()
+        ->sortBy('class_name', SORT_NATURAL)
+        ->values();
+@endphp
+
+@forelse ($siswaHalaman as $item)
+    @if ($loop->first || $siswaHalaman[$loop->index - 1]->class_name !== $item->class_name)
+        <tr>
+            <th colspan="6" style="background: #e8f3ec; color: #14532d; text-align: left; padding: 12px;">
+                Kelas {{ $item->class_name ?: 'Belum ditentukan' }}
+            </th>
+        </tr>
+    @endif
 
                         <tr>
 
@@ -538,7 +561,7 @@
 
                                     <a href="{{ route('operator.siswa.kartu', $item->id) }}"
                                        class="btn-qr">
-                                        Lihat QR
+                                        Lihat QR &amp; PIN
                                     </a>
 
                                 @else
@@ -595,7 +618,10 @@
 
         </div>
 
-    </section>
+        @else
+        <p>Pilih kelas atau cari nama/NIS untuk melihat siswa.</p>
+    @endif
+</section>
 
 </main>
 
