@@ -66,7 +66,16 @@
 
         <small>RUANG OPERATOR</small>
 
-        <h1>Laporan Absensi Siswa</h1>
+        <h1>Laporan kedisiplinan</h1>
+
+        <a class="btn-export-excel"
+           href="{{ route('operator.laporan', [
+               'tanggal' => $tanggal,
+               'kelas' => $kelas,
+               'export' => 'excel'
+           ]) }}">
+            Unduh Excel
+        </a>
 
         <p>
             Rekap kehadiran dan kedisiplinan siswa.
