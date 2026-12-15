@@ -1,45 +1,32 @@
-<!DOCTYPE html>
-<html lang="id">
+@extends('layout')
 
-<head>
+@section('title', 'Pantauan keluarga')
 
-    <meta charset="UTF-8">
+@push('styles')
+<style>
+    @import url("{{ asset('css/monitoring.css') }}") layer(monitoring);
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    .family-page {
+        display: grid;
+        gap: 20px;
+        min-width: 0;
+    }
 
-    <title>Monitoring Orang Tua - GerbangSiswa</title>
+    .family-page > section {
+        min-width: 0;
+        margin: 0;
+    }
 
-    <link rel="stylesheet"
-          href="{{ asset('css/monitoring.css') }}">
+    .family-page #cek,
+    .family-page #catatan {
+        scroll-margin-top: 20px;
+    }
+</style>
+@endpush
 
-</head>
-
-<body>
-
-<main class="container" style="width: 100%; max-width: 1100px; margin: 24px auto;">
-
-    <!-- Header -->
-
-    <header class="header">
-
-        <img class="logo"
-     src="{{ asset('assets/logo.webp') }}"
-     alt="Logo SMAN 1 Sungai Tabuk"
-     width="58" height="58"
-     style="object-fit: contain; border-radius: 50%;">
-
-        <div>
-
-            <h1>GerbangSiswa</h1>
-
-            <p>SMA Negeri 1 Sungai Tabuk</p>
-
-        </div>
-
-    </header>
-
-    <section aria-labelledby="judul-pantauan"
+@section('body')
+<div class="family-page">
+<section aria-labelledby="judul-pantauan"
          style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; padding: clamp(20px, 4vw, 34px); margin-bottom: 24px; border-radius: 16px; background: linear-gradient(105deg, #103b29, #256e42); color: white;">
 
     <div style="flex: 1 1 260px;">
@@ -62,7 +49,7 @@
     </figure>
 </section>
 
-    <section class="content">
+    <section id="cek" class="content">
 
         <p class="label-section">
             RUANG ORANG TUA
@@ -356,7 +343,7 @@
 
             @isset($riwayat)
 
-                <section class="history-card">
+                <section class="history-card" aria-label="Riwayat aktivitas siswa">
 
                     <h3>riwayat aktivitas</h3>
 
@@ -459,14 +446,13 @@
     </section>
 
     <!-- Footer -->
-
-    <footer class="footer">
-
-        © {{ now()->year }} GerbangSiswa · SMASSTA
-
-    </footer>
-
-</main>
-
-</body>
-</html>
+    <section id="catatan">
+        <h2>Catatan gerbang</h2>
+        <p>
+            Masukkan nama lengkap siswa dan PIN keluarga pada bagian
+            <a href="#cek">Cek kehadiran anak</a> untuk melihat waktu masuk,
+            izin keluar, kembali ke sekolah, dan pulang.
+        </p>
+    </section>
+</div>
+@endsection

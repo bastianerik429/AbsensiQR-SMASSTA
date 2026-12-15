@@ -1,70 +1,67 @@
-<!DOCTYPE html>
-<html lang="id">
+@extends('layout')
 
-<head>
+@section('title', 'Laporan disiplin')
 
-    <meta charset="UTF-8">
+@push('styles')
+<style>
+    @import url("{{ asset('css/operator.css') }}") layer(operator);
+    @import url("{{ asset('css/laporan.css') }}") layer(laporan);
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    .page > main {
+        box-sizing: border-box;
+        width: 100%;
+        max-width: none;
+        min-width: 0;
+    }
 
-    <title>Laporan Absensi - GerbangSiswa</title>
+    .report-page {
+        display: grid;
+        gap: 20px;
+        min-width: 0;
+    }
 
-    <link rel="stylesheet"
-          href="{{ asset('css/operator.css') }}">
+    .report-page > section {
+        min-width: 0;
+        margin: 0;
+    }
 
-    <link rel="stylesheet"
-          href="{{ asset('css/laporan.css') }}">
+    .report-page .hero .btn-export-excel {
+        display: inline-flex;
+        align-items: center;
+        margin-bottom: 12px;
+        padding: 9px 15px;
+        border-radius: 8px;
+        background: #ead58f;
+        color: #103d28;
+        font-weight: 700;
+        text-decoration: none;
+    }
 
-</head>
+    .report-page .table-container {
+        max-width: 100%;
+        overflow-x: auto;
+    }
+    .report-page .report-heading a.btn-export-excel {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: #166534;
+        color: #fff;
+    }
 
-<body>
+    .report-page .report-heading a.btn-export-excel svg {
+        stroke: currentColor;
+    }
+</style>
+@endpush
 
-<header>
+@section('body')
+<div class="report-page">
+<!-- Banner laporan -->
 
-    <div class="brand">
+    <section class="hero">
 
-        <h2>GerbangSiswa</h2>
-
-        <small>SMA Negeri 1 Sungai Tabuk</small>
-
-    </div>
-
-    <div class="profile">
-
-        <span>{{ auth()->user()->name }}</span>
-
-        <form action="{{ route('logout') }}"
-              method="POST">
-
-            @csrf
-
-            <button type="submit" class="logout">
-                Keluar
-            </button>
-
-        </form>
-
-    </div>
-
-</header>
-
-<main class="report-container">
-
-    <!-- Navigasi -->
-
-    <a href="{{ route('operator.dashboard') }}"
-       class="back-dashboard">
-
-        ← Kembali ke Dashboard
-
-    </a>
-
-    <!-- Banner laporan -->
-
-    <section class="banner">
-
-        <small>RUANG OPERATOR</small>
+        <div class="over">RUANG OPERATOR</div>
 
         <h1>Laporan kedisiplinan</h1>
 
@@ -427,9 +424,5 @@
         </div>
 
     </section>
-
-</main>
-
-</body>
-
-</html>
+</div>
+@endsection
