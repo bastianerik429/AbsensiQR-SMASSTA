@@ -532,7 +532,7 @@
                                 @if ($item->qr_token)
 
                                     <a href="{{ route('operator.siswa.kartu', $item->id) }}"
-                                       class="btn-qr">
+                                       class="btn-qr" style="color: #fff !important;">
                                         Lihat QR &amp; PIN
                                     </a>
 
